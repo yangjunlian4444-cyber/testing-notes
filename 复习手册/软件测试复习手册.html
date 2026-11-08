@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件测试复习手册 · 从功能测试到性能测试</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2329;
+    --muted: #646a73;
+    --line: #e5e6eb;
+    --blue: #185fa5;
+    --blue-bg: #e6f1fb;
+    --green: #0f6e56;
+    --green-bg: #e1f5ee;
+    --amber: #854f0b;
+    --amber-bg: #faeeda;
+    --red: #a32d2d;
+    --red-bg: #fcebeb;
+    --purple: #534ab7;
+    --purple-bg: #eeedfe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .topbar {
+    background: #1f2329;
+    color: #fff;
+    padding: 18px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar h1 { font-size: 19px; font-weight: 600; }
+  .topbar p { font-size: 13px; color: #b0b6bf; margin-top: 4px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+  .toc h2 { font-size: 15px; margin-bottom: 12px; }
+  .toc a { color: var(--blue); text-decoration: none; display: block; padding: 4px 0; font-size: 14px; }
+  .toc a:hover { text-decoration: underline; }
+  .mod { margin-bottom: 40px; }
+  .mod > h2 {
+    font-size: 20px;
+    padding: 14px 20px;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    background: var(--card);
+  }
+  .sec {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: none;
+    padding: 20px 24px;
+  }
+  .sec:last-child { border-radius: 0 0 10px 10px; }
+  .sec h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--blue);
+  }
+  .sec h3:first-child { margin-top: 0; }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+    vertical-align: 2px;
+  }
+  .tag-blue { background: var(--blue-bg); color: var(--blue); }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f0f1f3; font-weight: 600; }
+  code {
+    background: #f0f1f3;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    color: #c7254e;
+  }
+  pre {
+    background: #1f2329;
+    color: #e8e8e8;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .callout {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout-blue { background: var(--blue-bg); border-left: 4px solid var(--blue); }
+  .callout-green { background: var(--green-bg); border-left: 4px solid var(--green); }
+  .callout-amber { background: var(--amber-bg); border-left: 4px solid var(--amber); }
+  .callout-red { background: var(--red-bg); border-left: 4px solid var(--red); }
+  .callout b { display: block; margin-bottom: 4px; }
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>软件测试复习手册</h1>
+  <p>从功能测试 → Web/App 自动化 → 接口 → 接口自动化 → 性能测试 · 面向实习投递与面试</p>
+</div>
+<div class="wrap">
+
+<div class="toc">
+  <h2>目录</h2>
+  <a href="#m0">0. 知识地图（你学了多少）</a>
+  <a href="#m1">1. 功能测试基础</a>
+  <a href="#m2">2. Web / App 自动化测试</a>
+  <a href="#m2b">2.5 App 专项测试 & ADB & App 性能</a>
+  <a href="#m2c">2.6 Playwright 现代 Web 自动化（重点）</a>
+  <a href="#m3">3. 接口测试 & 抓包定位 bug</a>
+  <a href="#m4">4. 接口自动化测试</a>
+  <a href="#m5">5. 性能测试</a>
+  <a href="#m6">6. 数据库 / Linux / 网络基础</a>
+  <a href="#m7">7. 面试高频题速背</a>
+  <a href="#m8">8. 项目实战（8 个项目全景）</a>
+  <a href="#m9">9. 简历项目经验与技能清单</a>
+  <a href="#m10">10. 行业简称 / 术语速记</a>
+</div>
+
+<!-- ==================== 0 知识地图 ==================== -->
+<div class="mod" id="m0">
+  <h2>0. 知识地图（你学了多少）</h2>
+  <div class="sec">
+    <div class="callout-green">
+      <b>一句话总结你的能力版图</b>
+      你已经走完一条完整的测试进阶链路：功能测试 → UI 自动化(Web/App) → 接口测试 → 接口自动化(分层框架) → 性能测试。加上 MySQL、Linux、网络、CI(Jenkins) 的支撑，已经具备中级测试工程师的知识面，可以支撑 1~2 段质量实习。
+    </div>
+    <table>
+      <tr><th>模块</th><th>核心掌握点</th><th>熟练度</th></tr>
+      <tr><td>功能测试</td><td>用例设计方法、测试点提取、业务流程、缺陷管理</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>Web/App 自动化</td><td>Selenium / Appium、元素定位、pytest、PO 模式</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>Playwright 自动化</td><td>自动等待、人类语言定位、多窗口、网络拦截、PO 分层框架</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>App 专项/性能</td><td>兼容/弱网/中断、ADB、Monkey、内存/CPU/流量</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>接口测试</td><td>Postman / Apifox、用例设计、断言、关联、参数化、抓包</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>接口自动化</td><td>requests + pytest + 分层框架 + Allure + Jenkins</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>性能测试</td><td>JMeter、5 大场景、TPS/QPS、SQL 优化</td><td><span class="tag tag-green">已学</span></td></tr>
+      <tr><td>数据库/中间件</td><td>MySQL(SQL 增删改查/连接/子查询)、Redis、Linux 命令、Git</td><td><span class="tag tag-green">已学</span></td></tr>
+    </table>
+    <div class="callout-amber">
+      <b>当前优先补强（投实习前）</b>
+      ① 手写 SQL（连接查询、子查询）练熟，面试常考 ② 把项目经验用 STAR 法则「说」出来，练到能脱稿 ③ 准备 1~2 个「碰到问题怎么解决」的完整故事。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 1 功能测试 ==================== -->
+<div class="mod" id="m1">
+  <h2>1. 功能测试基础</h2>
+  <div class="sec">
+    <h3>1.0 测试理论基石：质量模型 + 测试分类（面试必考）</h3>
+    <div class="callout-amber">
+      <b>你问的「质量模型」「黑盒/白盒」就在这里</b> —— 这是测试最底层、最容易漏的理论，面试官常用来考「你是不是系统学过测试」。
+    </div>
+
+    <h4>① 软件质量模型（六大特性）</h4>
+    <p><b>一句话：</b>质量模型是给测试人员「从哪几个角度思考被测软件质量」的清单，防止漏测。</p>
+    <table>
+      <tr><th>特性</th><th>是什么</th><th>电梯测试举例（好记）</th></tr>
+      <tr><td><b>功能性</b></td><td>功能是否符合需求</td><td>能否载人、楼层按钮是否正确、能否报警</td></tr>
+      <tr><td><b>性能效率</b></td><td>运行快不快、能扛多少</td><td>最大载重、升降速度、超载是否报警</td></tr>
+      <tr><td><b>安全性</b></td><td>数据/人身安全、权限</td><td>防坠楼、断电保护、防火、关门防夹感应</td></tr>
+      <tr><td><b>兼容性</b></td><td>不同环境都能用</td><td>不同电压、室内/室外环境</td></tr>
+      <tr><td><b>易用性</b></td><td>好不好用、体验</td><td>语音/灯光提示、扶手、盲人识别</td></tr>
+      <tr><td><b>可靠性</b></td><td>长期稳定、不易故障</td><td>运行稳定、磨损慢、维护周期长</td></tr>
+      <tr><td><b>可移植性</b></td><td>能否迁移到别的环境</td><td>支持楼栋迁移</td></tr>
+      <tr><td><b>可维护性</b></td><td>好不好修</td><td>清洁和维修是否方便</td></tr>
+    </table>
+    <div class="callout-blue">
+      <b>记忆口诀（背）</b>：<b>功、能、安、兼、易、可、可、可</b> —— 功能性、性能、安全、兼容、易用、可靠、可移植、可维护。最常考的是前 6 个（ISO 25010 标准），面试说「质量模型六大特性」时答：功能性、性能效率、兼容性、易用性、可靠性、安全性。
+    </div>
+
+    <h4>② 测试分类（两个维度，面试常问「按 XX 划分」）</h4>
+    <p><b>按代码可见度分：</b></p>
+    <table>
+      <tr><th>分类</th><th>能看到代码吗</th><th>测什么</th><th>谁做</th></tr>
+      <tr><td><b>黑盒测试</b></td><td>看不到</td><td>只关注功能/输入输出，不关心内部</td><td>测试人员（功能测试就是黑盒）</td></tr>
+      <tr><td><b>白盒测试</b></td><td>看得到</td><td>测代码内部逻辑、结构、覆盖</td><td>开发（单元测试就是白盒）</td></tr>
+      <tr><td><b>灰盒测试</b></td><td>部分可见</td><td>既看功能又看部分内部（接口测试）</td><td>测试人员</td></tr>
+    </table>
+    <div class="callout-green">
+      <b>一句话记：</b>黑盒 = 只看「做什么」（不看内部），白盒 = 看「怎么做」（代码），灰盒 = 介于两者之间（接口测试就是灰盒）。
+    </div>
+
+    <p><b>按测试阶段分：</b></p>
+    <table>
+      <tr><th>阶段</th><th>测什么</th><th>谁做</th></tr>
+      <tr><td><b>单元测试</b></td><td>单个函数/模块的源代码</td><td>开发</td></tr>
+      <tr><td><b>集成测试</b></td><td>模块间/系统间数据交互（也叫接口测试）</td><td>测试人员</td></tr>
+      <tr><td><b>系统测试</b></td><td>整个软件功能是否满足需求（含兼容、文档）</td><td>测试人员</td></tr>
+      <tr><td><b>验收测试</b></td><td>模拟用户验证是否满足需求</td><td>用户/用户代表</td></tr>
+    </table>
+    <p><b>验收测试细分：</b>内测 α（alpha）、公测 β（beta）、候选版 γ（gamma）。</p>
+
+    <h4>③ 缺陷判定标准（怎么才算 bug）</h4>
+    <ul>
+      <li><b>少功能</b>：需求要求的功能没实现</li>
+      <li><b>多功能</b>：实现了需求里没要求的功能</li>
+      <li><b>功能错误</b>：出现了不应该出现的问题</li>
+      <li><b>隐形功能缺失</b>：需求没明说但该有的（违反常识/法规，如手机号必须是 11 位）</li>
+      <li><b>不易使用</b>：难理解、运行慢、体验差</li>
+    </ul>
+
+    <h3>1.1 测试用例设计方法（核心必背）</h3>
+    <table>
+      <tr><th>方法</th><th>适用场景</th><th>核心思路</th></tr>
+      <tr><td><b>等价类划分</b></td><td>输入有范围/规则的场景</td><td>把输入分成「有效等价类」和「无效等价类」，每类取一个代表值测试，减少用例数量</td></tr>
+      <tr><td><b>边界值分析</b></td><td>有明确边界的场景</td><td>重点测边界值：上点、离点、内点（如 1~100，测 0、1、2、99、100、101）</td></tr>
+      <tr><td><b>判定表</b></td><td>多个条件组合</td><td>列出所有条件组合，判断结果（适合规则多、条件组合的业务）</td></tr>
+      <tr><td><b>因果图</b></td><td>输入有逻辑关系</td><td>分析输入之间、输入与输出的因果关系（判定表的图形化）</td></tr>
+      <tr><td><b>场景法</b></td><td>业务流程</td><td>用「基本流 + 备选流」覆盖完整业务路径（如购物下单全流程）</td></tr>
+      <tr><td><b>错误推测法</b></td><td>补充</td><td>凭经验推测易错点，作为补充用例</td></tr>
+    </table>
+    <div class="callout-blue">
+      <b>面试高频：等价类和边界值为什么常一起用？</b>
+      因为大量 bug 出在「边界」上。等价类保证覆盖全面，边界值专门攻击边界点，两者结合能在少量用例下发现最多问题。
+    </div>
+
+    <div class="callout-green">
+      <b>边界值三要素（背）：上点 / 离点 / 内点</b>
+      ① <b>上点</b> = 刚好在边界上的点；② <b>离点</b> = 离上点最近的点；③ <b>内点</b> = 区间内的点。<br>
+      例：<code>-99 &lt; x &lt; 99</code> → 上点 <code>-99、99</code>，离点 <code>-98、98</code>，内点 <code>0</code>。<br>
+      <b>离点优化口诀「开内闭外」</b>：开区间取「内部」离点，闭区间取「外部」离点（7 条数据优化成 5 条）。
+    </div>
+
+    <h3>1.1b 测试用例的 8 要素（面试常问「用例有哪些要素」）</h3>
+    <p>带 <b>*</b> 的是核心必填项：</p>
+    <table>
+      <tr><th>要素</th><th>作用</th></tr>
+      <tr><td>* 用例编号</td><td>唯一性（如 <code>login_001</code>，格式：项目_模块_序号）</td></tr>
+      <tr><td>* 用例标题</td><td>测试目的（格式：预期结果 + 测试条件）</td></tr>
+      <tr><td>所属模块</td><td>测试范围</td></tr>
+      <tr><td>* 优先级</td><td>重要程度（P0 最高 ~ P4 最低）</td></tr>
+      <tr><td>预置条件</td><td>执行前提（没有可不写）</td></tr>
+      <tr><td>* 测试步骤</td><td>按序号描述操作过程</td></tr>
+      <tr><td>测试数据</td><td>要输入的数据（没有可不写）</td></tr>
+      <tr><td>* 预期结果</td><td>是否与需求一致的结果</td></tr>
+    </table>
+
+    <h3>1.2 测试流程（生命周期，6 步）</h3>
+    <table>
+      <tr><th>步骤</th><th>目的</th><th>产出</th></tr>
+      <tr><td>① 需求分析</td><td>产品/开发/测试对需求理解一致，查漏补缺</td><td>确定好的需求</td></tr>
+      <tr><td>② 测试计划与方案</td><td>保障测试有序进行</td><td>测什么、测多少、谁来测、怎么测</td></tr>
+      <tr><td>③ 测试设计</td><td>确保全面无遗漏</td><td>测试用例</td></tr>
+      <tr><td>④ 测试执行</td><td>验证软件是否满足需求</td><td>通过/失败结果</td></tr>
+      <tr><td>⑤ 缺陷管理</td><td>和开发确认、跟踪解决</td><td>bug 修复并验证通过</td></tr>
+      <tr><td>⑥ 测试报告</td><td>说明软件质量结果</td><td>测试活动结束标志</td></tr>
+    </table>
+    <div class="callout-blue">
+      <b>冒烟测试（背）</b>：提测后、正式测试前，先跑「核心业务的正向用例」，验证主流程能不能走通；通过了才进入全面测试，避免在坏版本上浪费时间。
+    </div>
+
+    <h3>1.3 缺陷（Bug）的生命周期</h3>
+    <p>新建(New) → 打开(Open) → 修复(Fixed) → 验证(Closed) ；或 拒绝(Rejected) → 重开(Reopen)</p>
+    <div class="callout-blue">
+      <b>Bug 报告要素（面试常问）</b>
+      标题、复现步骤、预期结果、实际结果、优先级、严重程度、截图/日志、环境信息。
+    </div>
+    <p><b>缺陷管理工具：</b>禅道（国产免费）、JIRA（国外收费）、TAPD。</p>
+
+    <div class="callout-green">
+      <b>严重程度 vs 优先级（面试最爱考的区别）</b>
+      <b>严重程度（Severity，S1~S4）</b>：bug 本身影响多大（技术角度，如闪退=S1）。<br>
+      <b>优先级（Priority，P0~P4）</b>：什么时候修（业务角度，如上线前必须修的=P0）。<br>
+      举例：一个「logo 颜色不对」严重程度低但大老板很重视，优先级可能很高——两者不一定一致。
+    </div>
+
+    <div class="callout-amber">
+      <b>面试题：不可复现（偶发）的 bug 怎么办？</b>
+      ① 按严重级判断：低的可暂缓、后续尝试复现；高的立即排查；② 复盘测试步骤、环境是否差异（替换法排除）；③ 找开发协助查日志（记录问题时间点）；④ 没有日志就让开发给「带调试日志的版本」，连续跟踪 3 个版本未复现则放弃；⑤ 后续再出现，直接提正式 bug 并附详细复现步骤和日志。
+    </div>
+
+    <h3>1.4 测试点提取思路（你金融项目的实战方法）</h3>
+    <div class="callout-blue">
+      <b>从业务流程梳理测试点（XMind）</b>
+      ① 按流程图从<b>正向 + 逆向</b>梳理测试点（一条路径 = 一个测试点）；<br>
+      ② 预期结果 = 结果描述 + 隐性需求（不同角色在页面上的展现形式）；<br>
+      ③ 借款审核有 8 条路径（含「驳回后可重新申请」的环），对应 8 个测试点。
+    </div>
+    <p><b>按质量模型提取测试点：</b>功能（显示 + 操作）+ 非功能（兼容、易用、安全、性能）。</p>
+
+    <h3>1.5 单模块测试设计的 4 个难点（面试「碰到什么问题怎么解决」的素材）</h3>
+    <table>
+      <tr><th>难点</th><th>解法</th></tr>
+      <tr><td>上下级条件的组合测试</td><td>先确定上级（前提条件）按有效/无效拆分，下级在「上级有效」基础上再拆分，最后组合</td></tr>
+      <tr><td>图片上传（大小/格式/数量）</td><td>有效需「同时满足」才上传成功；无效只需「一项不满足」就失败</td></tr>
+      <tr><td>多条件搜索（如 7 个条件）</td><td>单条件精确+模糊；多条件精确/模糊全组合，再抽测部分组合；注意「开始时间晚于结束时间」这类逻辑冲突</td></tr>
+      <tr><td>提现模块（到账规则）</td><td>拆「提现页面操作 + 到账规则」；用判定表（金额 × 是否 15点前 × 是否17点前）推出结果，再合并化简</td></tr>
+    </table>
+    <div class="callout-amber">
+      <b>大额数据测试怎么处理？</b>
+      ① 测试环境改数据库；② 改开发代码上限（测完恢复）；③ 找财务申请测试备用金。生产环境可借助抓包打断点、或让开发降低上限（接口阶段用 Mock）。
+    </div>
+
+    <h3>1.6 测试流程 / 测试报告 / 面试答法</h3>
+    <p><b>功能测试流程：</b>需求评审 → 测试计划 → 编写用例 → 用例执行 → 缺陷管理 → 测试报告。</p>
+    <p><b>测试报告内容：</b>项目概述、过程回顾、统计分析（用例数/缺陷数）、结果确认（能否上线）、总结改进。</p>
+    <div class="callout-green">
+      <b>面试题：如果让你负责一个项目，怎么展开测试工作？</b>
+      需求分析评审 → 制定测试计划（人员/设备/任务/时间）→ 设计测试点/用例（分工）→ 测试执行（冒烟通过后全面系统测试）→ 缺陷跟踪（提交→验证→回归）→ 测试报告/上线。
+    </div>
+
+    <h3>1.7 埋点测试（AI 测试新方向，加分项）</h3>
+    <p><b>埋点</b>：在 App 里打点记录用户行为（点击、曝光、下单），上报到数据平台（如神策），支撑运营和产品决策。</p>
+    <p><b>埋点测试做什么：</b>① 需求检查（参数类型如 price 应为浮点而非字符串）② 代码审查（防抖防重复上报）③ 功能验证（抓包/日志/自动化/边界）④ 数据闭环验证（平台 5 分钟内可见、无重复事件）⑤ 兼容性（不同机型/系统）⑥ 安全性（脱敏、HTTPS）。</p>
+    <div class="callout-blue">
+      <b>埋点测试的本质</b>
+      不是「找 Bug」，而是为数据决策铸造「可信基石」——参数格式错→报表空白；重复上报→转化率虚高；敏感信息泄露→违法风险。
+    </div>
+
+    <h3>1.8 AI 赋能测试（大模型测试岗加分项）</h3>
+    <p>你阶段1 课件里专门讲了用大模型生成测试用例、测试报告，这正好是你目标「大模型测试岗」的敲门砖。</p>
+    <div class="callout-green">
+      <b>AI 生成测试用例的指令四要素（Prompt 模板）</b>
+      ① <b>角色</b>：你以软件测试工程师身份；② <b>任务</b>：编写 XX 功能的测试用例；③ <b>输入要求</b>：需求描述（越详细越好）；④ <b>输出要求</b>：按 8 要素模板 + Excel 格式输出。<br>
+      <b>典型指令：</b>「你以软件测试工程师身份，编写登录功能测试用例，按 8 要素（编号/标题/模块/优先级/预置条件/步骤/数据/预期结果），覆盖登录成功、用户名未注册、用户名为空、密码错误、密码为空、协议未勾选；编号 login_001 起，正向 P1 逆向 P2 显示类 P3，输出 Excel 表格。」
+    </div>
+    <p><b>使用步骤：</b>① 选 AI 工具（文档用文心一言，代码用通义灵码/讯飞星火）→ ② 输入指令（角色+指示+输入+输出）→ ③ 人工辨别、优化结果。<b>关键：AI 生成的结果一定要人工复核优化</b>，不能直接照搬。</p>
+  </div>
+</div>
+
+<!-- ==================== 2 自动化 ==================== -->
+<div class="mod" id="m2">
+  <h2>2. Web / App 自动化测试</h2>
+  <div class="sec">
+    <h3>2.1 核心工具与框架</h3>
+    <table>
+      <tr><th>类型</th><th>工具/框架</th><th>说明</th></tr>
+      <tr><td>Web 自动化</td><td>Selenium + WebDriver</td><td>模拟浏览器操作，支持多浏览器</td></tr>
+      <tr><td>App 自动化</td><td>Appium</td><td>跨平台移动端自动化，基于 WebDriver 协议</td></tr>
+      <tr><td>测试框架</td><td>pytest</td><td>组织用例、断言、fixture、参数化</td></tr>
+      <tr><td>元素定位</td><td>id / name / xpath / css</td><td>最常用，稳定性：id &gt; css &gt; xpath</td></tr>
+    </table>
+
+    <h3>2.2 元素定位方式（面试必问）</h3>
+    <ul>
+      <li><code>find_element(By.ID, "xxx")</code> — 按 id，最稳定</li>
+      <li><code>find_element(By.NAME, "xxx")</code> — 按 name</li>
+      <li><code>find_element(By.CLASS_NAME, "xxx")</code> — 按 class</li>
+      <li><code>find_element(By.XPATH, "//div[@id='x']")</code> — xpath 万能但慢</li>
+      <li><code>find_element(By.CSS_SELECTOR, "#id .class")</code> — css 快且灵活</li>
+    </ul>
+
+    <h3>2.3 三大等待（高频）</h3>
+    <table>
+      <tr><th>等待方式</th><th>说明</th></tr>
+      <tr><td>强制等待 <code>sleep()</code></td><td>固定等 N 秒，不推荐（浪费时间、不稳定）</td></tr>
+      <tr><td>隐式等待 <code>implicitly_wait()</code></td><td>全局设置，找元素时最多等 N 秒</td></tr>
+      <tr><td>显式等待 <code>WebDriverWait</code></td><td>针对某个条件等待（推荐，最灵活）</td></tr>
+    </table>
+    <div class="callout-amber">
+      <b>Playwright 提示：智能等待只能停留在当前页面</b>
+      Playwright 自带「智能等待」（自动等待元素可操作、可点击、稳定），但要注意——它的自动等待<b>只对当前页面生效</b>。一旦发生<b>页面跳转 / 打开新标签页 / 切到新窗口</b>，之前的元素句柄就会失效，需要<b>重新定位</b>或先 <code>switch_to</code> / <code>page.wait_for_url()</code> 到新页面后再操作，否则会报「元素已脱离页面 / Element not attached」。
+    </div>
+
+    <h3>2.4 自动化测试的价值与局限（面试爱问）</h3>
+    <div class="callout-green">
+      <b>什么时候适合自动化？</b>
+      需求稳定、重复执行频繁（回归）、用例量大、UI 变化少的场景。不适合：一次性测试、需求频繁变、依赖人工判断的测试。
+    </div>
+    <p><b>局限：</b>UI 自动化维护成本高（元素一变就崩）、定位元素易失效、有投入产出比问题。所以现在更推荐「接口自动化为主 + UI 自动化为辅」。</p>
+
+    <h3>2.5 元素定位方式（8 种，面试必问）</h3>
+    <table>
+      <tr><th>定位方式</th><th>语法</th><th>说明</th></tr>
+      <tr><td>ID</td><td><code>By.ID</code></td><td>最稳定，优先用</td></tr>
+      <tr><td>name</td><td><code>By.NAME</code></td><td>按 name 属性</td></tr>
+      <tr><td>class</td><td><code>By.CLASS_NAME</code></td><td>多个 class 值不能用，改用 CSS</td></tr>
+      <tr><td>标签名</td><td><code>By.TAG_NAME</code></td><td>同名标签取第一个，少用</td></tr>
+      <tr><td>超链接</td><td><code>By.LINK_TEXT</code> / <code>By.PARTIAL_LINK_TEXT</code></td><td>a 标签全部/部分文本</td></tr>
+      <tr><td>XPath</td><td><code>By.XPATH</code></td><td>万能但慢，优先用「相对路径+属性」</td></tr>
+      <tr><td>CSS</td><td><code>By.CSS_SELECTOR</code></td><td>快且灵活（#id .class）</td></tr>
+    </table>
+    <div class="callout-blue">
+      <b>XPath 常用写法（背）</b>
+      <code>//标签[@属性='值']</code>（路径+属性）· <code>//*[text()='文本']</code>（文本定位）· <code>//*[contains(@属性,'部分值')]</code>（模糊）· <code>//父[@属性='值']/子</code>（层级）。
+    </div>
+
+    <h3>2.6 定位不到元素怎么分析？（高频）</h3>
+    <ol>
+      <li>定位代码是否正确</li>
+      <li>元素是否唯一（属性重复时默认找第一个）</li>
+      <li>是否加了等待</li>
+      <li>是否需要鼠标悬停</li>
+      <li>元素是否在 frame 里（需 <code>switch_to.frame</code>）</li>
+      <li>是否在多窗口（需 <code>switch_to.window</code>）</li>
+    </ol>
+
+    <h3>2.7 特殊元素处理</h3>
+    <ul>
+      <li><b>frame 嵌套</b>：<code>driver.switch_to.frame(frame元素)</code></li>
+      <li><b>多窗口</b>：<code>handles = driver.window_handles</code> → <code>switch_to.window(handles[下标])</code></li>
+      <li><b>下拉框</b>：只适用于原生 <code>&lt;select&gt;+&lt;option&gt;</code>；鼠标操作需调 <code>perform()</code> 才执行</li>
+      <li><b>滚动条</b>：<code>driver.execute_script("window.scrollTo(0,1000)")</code></li>
+      <li><b>弹框</b>：自定义弹框直接定位处理；JS 弹框（alert/confirm/prompt）用 switch_to.alert</li>
+      <li><b>验证码</b>：① 去掉/万能验证码 ② 记录 Cookie 绕过 ③ OCR 识别（成功率低）</li>
+      <li><b>错误截图</b>：<code>driver.get_screenshot_as_file("xxx.png")</code></li>
+    </ul>
+
+    <h3>2.8 框架与封装（Python + Selenium/Appium + PO + pytest）</h3>
+    <pre>项目结构：
+├── base/       # 公共页面操作封装（元素定位、输入、点击）
+├── page/       # 页面对象层（元素定位属性 + 操作方法，PO 模式）
+├── script/     # 测试脚本（pytest）
+├── tools.py    # 公共工具（驱动、日志、读 JSON）
+└── config.py   # 配置（URL、路径）</pre>
+    <div class="callout-green">
+      <b>PO（页面对象）模式的好处</b>
+      把「页面定位」和「页面操作」分离，每个页面封装成一个类；页面变了只改 page 层，脚本不用动，方便维护和复用。
+    </div>
+
+    <h3>2.9 pytest 核心：fixture / 参数化 / mark（必背）</h3>
+    <ul>
+      <li><b>fixture</b>：处理前后置（如驱动启动/关闭），用 <code>@pytest.fixture(scope="function/class/module/session")</code>，<code>yield</code> 前是前置、后是后置；写在 <code>conftest.py</code> 统一管理、跨文件复用；<code>autouse=True</code> 自动执行。</li>
+      <li><b>参数化</b>：<code>@pytest.mark.parametrize("参数名1,参数名2", read_json("xx.json"))</code>，数据驱动。</li>
+      <li><b>失败重跑</b>：<code>@pytest.mark.flaky(reruns=2, reruns_delay=1)</code>（需 <code>pytest-rerunfailures</code> 插件）</li>
+      <li><b>跳过</b>：<code>@pytest.mark.skip(reason=...)</code> / <code>@pytest.mark.skipif(条件, reason=...)</code></li>
+      <li><b>自定义标记分组</b>：<code>@pytest.mark.smoke</code> + <code>pytest -m smoke</code> 筛选用例做冒烟</li>
+    </ul>
+    <div class="callout-blue">
+      <b>pytest「三个必须」</b>
+      文件名 <code>test_</code> 开头、类名 <code>Test</code> 开头、方法名 <code>test_</code> 开头。
+    </div>
+    <p><b>日志模块：</b>Python 自带 logging 需二次封装，记录脚本执行过程；级别 debug &lt; info &lt; warning &lt; error &lt; critical。</p>
+  </div>
+</div>
+
+<!-- ==================== 2.5 App 专项 ==================== -->
+<div class="mod" id="m2b">
+  <h2>2.5 App 专项测试 & ADB & App 性能</h2>
+  <div class="sec">
+    <div class="callout-blue">
+      <b>Web 测试 vs App 测试的区别（高频面试）</b>
+      <b>相同点：</b>同一项目的服务器一样、核心业务测试基本一致、传输协议都是 HTTPS。<br>
+      <b>不同点：</b>① App 服务端返回数据以 JSON 为主，Web 返回格式更多；② App 是 C/S 架构、Web 是 B/S 架构；③ App 更关注专项测试和性能，Web 更关注兼容性、易用性。
+    </div>
+
+    <h3>2.5.1 App 专项测试（重点背）</h3>
+    <table>
+      <tr><th>专项</th><th>测试内容</th></tr>
+      <tr><td>安装/卸载/升级</td><td>正常安装卸载、覆盖安装、升级（相邻版本 + 跨版本）、卸载残留</td></tr>
+      <tr><td>兼容性</td><td>品牌+型号、系统版本、分辨率/尺寸、网络、硬件</td></tr>
+      <tr><td>干扰（交叉事件）</td><td>接打电话、收发短信、调相机、旋转屏幕、电量告警、切换网络</td></tr>
+      <tr><td>消息推送 push</td><td>流程：业务服务器→推送服务器→App→用户；验证内容、人群、时间、频次、离线后上线能否收到</td></tr>
+      <tr><td>易用性</td><td>操作便捷、提示清晰、界面友好</td></tr>
+    </table>
+    <div class="callout-amber">
+      <b>面试常问：</b>
+      ① 兼容性没法全机型覆盖怎么办？→ 主流设备用真机，其余用第三方云测平台。<br>
+      ② 相邻版本升级正常、跨版本升级有问题算 bug 吗？→ 是 bug，升级测试必须覆盖跨版本。
+    </div>
+
+    <h3>2.5.2 ADB 常用命令（背）</h3>
+    <pre>adb devices                        # 查看连接设备
+adb connect IP:端口                 # 连接设备（如 MuMu: adb connect 127.0.0.1:7555）
+adb kill-server / start-server      # 重启 ADB 服务（设备 offline 时）
+adb install apk路径                  # 安装
+adb uninstall 包名                   # 卸载（跟包名）
+adb shell pm list packages -3        # 查看第三方软件包
+adb shell dumpsys window | findstr mCurrentFocus   # 看当前包名+Activity
+adb shell am start 包名/页面名        # 启动
+adb shell am force-stop 包名         # 停用
+adb shell am start -W -S -R 次数 包名/页面名  # 冷启动测速（看 TotalTime）
+adb push 电脑路径 手机路径 / adb pull 手机路径 电脑路径  # 上传/下载
+adb shell dumpsys meminfo 包名        # 看内存（Total PSS）
+adb shell top                        # 动态看 CPU/内存
+adb shell dumpsys battery            # 看电量
+adb logcat > 日志.log                # 抓日志（ctrl+c 结束）</pre>
+    <div class="callout-blue">
+      <b>Monkey 稳定性测试</b>
+      <code>adb shell monkey -p 包名 -v 次数 &gt; 日志.log</code>，模拟随机操作（点击/滑动/按键）。<br>
+      常用参数：<code>-s 种子</code>（保证可复现）、<code>--throttle 毫秒</code>（间隔）、<code>--ignore-crashes --ignore-timeouts</code>（忽略异常继续跑）、<code>--pct-touch 比例</code>（事件占比）。<br>
+      结果判断：日志里搜 <b>CRASH / ANR / timeout / Exception / leak / error</b> 关键词。一般要求百万次（约 8 小时）以上、持续三轮。
+    </div>
+
+    <h3>2.5.3 App 性能测试（6 大指标 + 工具）</h3>
+    <table>
+      <tr><th>指标</th><th>异常现象</th><th>达标标准</th></tr>
+      <tr><td>内存</td><td>闪退(crash)、内存持续升高不回落（泄露/溢出）</td><td>PSS 曲线稳定在一定范围，退出后内存回落</td></tr>
+      <tr><td>CPU</td><td>占比&gt;80%、发热、耗电、卡顿、ANR（无响应）</td><td>平均值 ≤80%</td></tr>
+      <tr><td>流量</td><td>占用过高</td><td>和竞品/历史版本对比</td></tr>
+      <tr><td>电量</td><td>耗电快</td><td>和竞品/历史版本对比（需真机，模拟器无电池）</td></tr>
+      <tr><td>流畅度</td><td>卡顿、失真</td><td>FPS ≥24 帧（60 最佳，游戏/视频类重点看）</td></tr>
+      <tr><td>启动速度</td><td>启动慢</td><td>冷启动/热启动，越快越好（商城冷启约 4.7s、热启约 2s）</td></tr>
+    </table>
+    <p><b>工具：</b>Android 用 <b>solopi（开源）</b>、GT、PerfDog（收费）；iOS 用 Xcode；鸿蒙用 DevEco Testing。</p>
+    <div class="callout-green">
+      <b>App 性能指标怎么给优化建议（面试）</b>
+      流量：数据压缩、换数据格式、控制访问频次、缓存、按网络类型调整策略。<br>
+      电量：定位仅使用时开启、按需传输、亮度自动调节、减少频繁唤醒。
+    </div>
+    <p><b>第三方支付原理（面试场景题）：</b>下单→跳第三方支付→支付回调→业务服务器确认到账改订单状态。若「支付成功但订单状态没变」，问题在回调/确认/改状态这几步。</p>
+  </div>
+</div>
+
+<!-- ==================== 2.6 Playwright ==================== -->
+<div class="mod" id="m2c">
+  <h2>2.6 Playwright 现代 Web 自动化（重点）</h2>
+  <div class="sec">
+    <div class="callout-amber">
+      <b>Playwright = 微软出品的「下一代」Web 自动化工具</b>，比 Selenium 更快、更稳、更简单，是现在企业 Web 自动化的首选。你的 <code>ui_automation_playwright</code> 项目就是用它搭的分层框架。
+    </div>
+
+    <h3>2.6.1 Playwright vs Selenium（面试最爱问的对比）</h3>
+    <table>
+      <tr><th>对比项</th><th>Selenium</th><th>Playwright</th></tr>
+      <tr><td>诞生 / 出品</td><td>2004，老牌</td><td>2020，微软</td></tr>
+      <tr><td>通信方式</td><td>HTTP（每命令一次请求，慢）</td><td>WebSocket 长连接（快）</td></tr>
+      <tr><td>等待机制</td><td>手动写等待（sleep/显式）</td><td><b>自动等待</b>（元素可见/可点击才操作）</td></tr>
+      <tr><td>浏览器驱动</td><td>需单独下载 chromedriver</td><td><b>自带，无需管理</b></td></tr>
+      <tr><td>多标签/多窗口</td><td>window_handles 切换，繁琐</td><td>expect_popup 极简</td></tr>
+      <tr><td>网络拦截 / Mock</td><td>困难</td><td><b>原生支持 page.route()</b></td></tr>
+      <tr><td>移动端模拟</td><td>支持差</td><td>完美支持（多设备/多浏览器）</td></tr>
+      <tr><td>稳定性</td><td>一般，易超时</td><td>极高，极少报错</td></tr>
+    </table>
+    <p><b>一句话：</b>Selenium 生态全、兼容老浏览器；<b>Playwright 更快、更稳、更简单，是现在的首选</b>。</p>
+
+    <h3>2.6.2 Playwright 元素定位（比 Selenium 强在「人类语言定位」）</h3>
+    <table>
+      <tr><th>定位方式</th><th>Playwright 写法</th><th>说明</th></tr>
+      <tr><td>Test ID（企业首选）</td><td><code>get_by_test_id("login-btn")</code></td><td>前端留的 data-testid 钩子，永不失效</td></tr>
+      <tr><td>角色 Role</td><td><code>get_by_role("button", name="登录")</code></td><td>语义化，不关心 class/id 怎么变</td></tr>
+      <tr><td>文本 Text</td><td><code>get_by_text("登录")</code> / <code>locator("text=登录")</code></td><td>定位按钮、链接、文字</td></tr>
+      <tr><td>占位符 Placeholder</td><td><code>get_by_placeholder("请输入密码")</code></td><td>定位输入框</td></tr>
+      <tr><td>标签 Label</td><td><code>get_by_label("密码")</code></td><td>label 关联输入框</td></tr>
+      <tr><td>ID / CSS</td><td><code>locator("#kw")</code> / <code>locator(".btn")</code></td><td>兼容传统写法</td></tr>
+      <tr><td>XPath</td><td><code>locator("xpath=//button[text()='登录']")</code></td><td>兼容，少用</td></tr>
+    </table>
+    <div class="callout-blue">
+      <b>定位优先级（课件原话，背）</b>
+      Test ID ⭐⭐⭐⭐⭐ &gt; Role ⭐⭐⭐⭐ &gt; Text ⭐⭐⭐ &gt; Placeholder ⭐⭐⭐ &gt; ID ⭐⭐ &gt; CSS ⭐ &gt; XPath ⭐。
+    </div>
+
+    <h3>2.6.3 常用 API（Python 同步版）</h3>
+    <pre>from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False)   # 启动浏览器（headless 默认 True）
+    page = browser.new_page()                      # 打开新页面
+    page.goto("https://www.baidu.com")             # 访问网址
+    page.locator("#kw").fill("playwright")         # 输入（fill 比 send_keys 稳）
+    page.locator("#su").click()                     # 点击（自动等待可点击）
+    text = page.locator("#title").text_content()    # 获取文本
+    page.screenshot(path="xx.png")                  # 截图</pre>
+    <p><b>安装：</b><code>pip install playwright</code> 然后 <code>playwright install</code>（自动装浏览器内核，无需配驱动）。</p>
+
+    <h3>2.6.4 多窗口 / frame / 下拉框 / 鼠标</h3>
+    <ul>
+      <li><b>新窗口</b>：<code>with page.expect_popup() as info: page.click("#btn")</code> → <code>new_page = info.value</code>（比 Selenium 的 window_handles 简单太多）</li>
+      <li><b>frame</b>：<code>page.frame_locator(定位)</code> 定位到 frame 内元素</li>
+      <li><b>下拉框</b>：<code>locator.select_option(label=...)</code>（按文本）/ <code>value=...</code>（按值）/ <code>index=...</code>（按序号）</li>
+      <li><b>鼠标</b>：<code>hover()</code> 悬停、<code>dblclick()</code> 双击、<code>click(button="right")</code> 右击</li>
+    </ul>
+
+    <h3>2.6.5 自动等待 + 智能等待的「边界」（重要踩坑）</h3>
+    <div class="callout-amber">
+      <b>Playwright 智能等待只能停留在「当前页面」</b>。它会在点击/输入前自动等元素可见、可操作，但只对当前 page 生效。一旦<b>页面跳转 / 打开新标签页 / 切到新窗口</b>，旧元素句柄就失效，需<b>重新定位</b>或先用 <code>expect_popup</code> / <code>wait_for_url()</code> 切到新页面再操作，否则报「元素已脱离页面」。
+    </div>
+    <p><b>自动等待 = 不用写 <code>time.sleep</code></b>，这是 Playwright 和 Selenium 最大的体验差别。</p>
+
+    <h3>2.6.6 网络拦截 / Mock（Playwright 独有，加分点）</h3>
+    <pre>def intercept(route):
+    route.continue_(headers={"token": "123"})   # 修改请求头继续
+page.route("**/api/**", intercept)              # 拦截所有 api 接口</pre>
+    <p>可拦截接口、改请求/响应，实现接口 Mock，是 Playwright 相比 Selenium 的杀手锏。</p>
+
+    <h3>2.6.7 你的项目实战：ui_automation_playwright（稳盈理财项目）</h3>
+    <div class="callout-green">
+      <b>技术栈：Python + Playwright + PO 模式 + pytest + Allure + Jenkins</b>，对「稳盈理财」项目实现登录、额度申请、额度审核的 UI 自动化。
+    </div>
+    <pre>ui_automation_playwright/
+├── base/page_base.py    # 基类：打开网页、点击、输入、获取文本、多窗口、frame、截图、下拉框
+├── pages/               # PO 页面层：page_login.py（登录）、page_credit.py（额度申请）
+├── scripts/             # 用例层：test_login.py、test_credit.py（含参数化 _ex 版本）
+├── data/                # 数据层：login_data.json、credit_data.json（数据驱动）
+├── utils/tools.py       # 工具层：read_json 读数据、GetLog 日志封装
+├── config.py            # 配置：BASE_URL、测试账号、Faker 造随机数据
+├── conftest.py          # fixture：启动浏览器、a_login 登录前置
+└── pytest.ini           # 指定 testpaths、allure 报告、clean-alluredir</pre>
+    <p><b>框架亮点（面试可讲）：</b></p>
+    <ul>
+      <li><b>PO 分层</b>：base 基类封装通用操作 → pages 封装页面元素+操作 → scripts 只写用例，页面变了只改 pages 层。</li>
+      <li><b>fixture 复用登录</b>：<code>conftest.py</code> 里 <code>a_login</code> 前置登录，额度申请用例不用重复写登录代码。</li>
+      <li><b>数据驱动</b>：<code>read_json()</code> 把 JSON 转成 <code>[(),(),...]</code> 元组列表，配 <code>@pytest.mark.parametrize</code>。</li>
+      <li><b>日志 + 截图 + Allure</b>：GetLog 单例日志、失败截图、Allure 报告 + Jenkins 持续集成。</li>
+      <li><b>Faker 造数</b>：config 里用 Faker 随机生成姓名/手机号/身份证，避免重复数据冲突。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 3 接口测试 ==================== -->
+<div class="mod" id="m3">
+  <h2>3. 接口测试 & 抓包定位 bug</h2>
+  <div class="sec">
+    <h3>3.1 基础概念</h3>
+    <table>
+      <tr><th>概念</th><th>说明</th></tr>
+      <tr><td>接口</td><td>系统之间数据交互的通道（软件接口，如 HTTP API）</td></tr>
+      <tr><td>接口测试</td><td>基于不同输入参数，校验接口响应数据与预期是否一致</td></tr>
+      <tr><td>为什么做接口测试</td><td>提前介入、尽早发现问题；比 UI 测试更快更稳定</td></tr>
+    </table>
+
+    <h3>3.2 URL 组成（必背）</h3>
+    <pre>协议://域名:端口/资源路径?查询参数1&查询参数2</pre>
+    <p>示例：<code>https://demo.example.com:443/api/login?username=admin</code></p>
+
+    <h3>3.3 HTTP 请求与响应结构（必背）</h3>
+    <div class="grid2">
+      <div>
+        <b>请求：</b>
+        <ul>
+          <li><b>请求行</b>：方法 + 路径 + 协议版本（如 <code>POST /api/login HTTP/1.1</code>）</li>
+          <li><b>请求头</b>：键值对，如 <code>Content-Type</code>、<code>Authorization</code></li>
+          <li><b>请求体</b>：数据实体（POST/PUT 常用）</li>
+        </ul>
+      </div>
+      <div>
+        <b>响应：</b>
+        <ul>
+          <li><b>状态行</b>：协议版本 + 状态码 + 状态消息</li>
+          <li><b>响应头</b>：附加信息键值对</li>
+          <li><b>响应体</b>：数据实体（json/xml/html/图片）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3.4 HTTP 请求方法（必背）</h3>
+    <table>
+      <tr><th>方法</th><th>用途</th><th>有无请求体</th></tr>
+      <tr><td>GET</td><td>查询/获取资源</td><td>无（参数在 URL）</td></tr>
+      <tr><td>POST</td><td>新增/提交数据</td><td>有</td></tr>
+      <tr><td>PUT</td><td>更新（整体）</td><td>有</td></tr>
+      <tr><td>DELETE</td><td>删除</td><td>一般无</td></tr>
+    </table>
+
+    <h3>3.5 状态码（必背）</h3>
+    <table>
+      <tr><th>分类</th><th>含义</th><th>常见</th></tr>
+      <tr><td>1xx</td><td>信息提示</td><td>—</td></tr>
+      <tr><td>2xx</td><td>成功</td><td>200 成功、201 创建成功</td></tr>
+      <tr><td>3xx</td><td>重定向</td><td>301 永久、302 临时</td></tr>
+      <tr><td>4xx</td><td>客户端错误</td><td>400 参数错、401 未认证、403 禁止、404 不存在</td></tr>
+      <tr><td>5xx</td><td>服务端错误</td><td>500 服务器内部错误、502 网关错、503 服务不可用</td></tr>
+    </table>
+
+    <h3>3.6 接口用例设计思路（重点）</h3>
+    <div class="callout-blue">
+      <b>正向 + 逆向</b>
+      正向：参数正确 → 返回成功。<br>
+      逆向：必填项为空、长度超限、类型不符、规则不符（如格式错误）、业务约束（重复提交）等 → 返回对应错误。
+    </div>
+    <p>典型接口测试点（以登录为例）：</p>
+    <ul>
+      <li>正向：正确账号密码 → 登录成功，返回 token</li>
+      <li>逆向：账号为空 / 密码为空 / 账号错误 / 密码错误 / 验证码错误</li>
+      <li>长度：密码超长 / 账号超长</li>
+      <li>类型：参数类型错误</li>
+    </ul>
+
+    <h3>3.7 接口工具：Postman / Apifox</h3>
+    <ul>
+      <li><b>断言</b>：校验状态码、响应体 JSON 字段、文本包含</li>
+      <li><b>环境变量</b>：域名、token 存成变量复用</li>
+      <li><b>自动关联</b>：把上一个接口的响应数据（如 uuid、token）提取存变量，下一个接口引用</li>
+      <li><b>参数化</b>：用 JSON/CSV 数据文件批量执行</li>
+      <li><b>测试报告</b>：生成报告</li>
+    </ul>
+    <p>Apifox = Postman + Swagger + Mock + JMeter 的一体化平台。</p>
+
+    <h3>3.8 抓包定位前后端 Bug（Charles，高频）</h3>
+    <div class="callout-blue">
+      <b>抓包原理</b>
+      在客户端和服务器之间设置代理，抓取两者交互的数据。工具：Charles（收费）、Fiddler。
+    </div>
+    <p><b>抓包场景：</b>① 定位前后端 bug（重点）② 模拟弱网 ③ 绕过界面直接测后端接口 ④ Mock 测试。</p>
+    <div class="callout-green">
+      <b>面试：如何定位前后端 bug？（标准思路）</b>
+      ① 确认<b>请求</b>是否正确（请求有误→前端问题）<br>
+      ② 确认<b>响应</b>是否正确（响应有误→后端问题）<br>
+      ③ 请求、响应都对，但<b>页面显示错</b>→ 前端渲染问题<br>
+      <b>案例：</b>新增会员后性别显示不一致——抓包看请求数据=页面输入、响应数据=数据库值，都正确，但页面显示错，判定为前端 bug。
+    </div>
+    <p><b>抓 HTTPS：</b>安装 Charles 根证书 + 开启 SSL 代理。抓 App：设备和电脑连同一网络，设置 WiFi 代理。</p>
+  </div>
+</div>
+
+<!-- ==================== 4 接口自动化 ==================== -->
+<div class="mod" id="m4">
+  <h2>4. 接口自动化测试（核心亮点）</h2>
+  <div class="sec">
+    <h3>4.1 技术栈</h3>
+    <p><code>Python + requests + pytest + PyMySQL + Allure + Git + Jenkins</code></p>
+
+    <h3>4.2 分层框架设计（你学的核心，面试重点讲这个）</h3>
+    <pre>
+项目结构：
+├── api/          # 接口封装层（每个模块一个类，封装请求方法）
+│   ├── api_login.py
+│   ├── api_contract.py
+│   └── api_course.py
+├── common/       # 公共工具层
+│   ├── tools.py       # 断言封装（assert_common）
+│   └── read_data.py   # 读取测试数据
+├── data/         # 测试数据（JSON）
+│   └── login_data.json
+├── config.py     # 配置（BASE_URL 等）
+├── scripts/      # 测试用例（pytest）
+└── report/       # Allure 报告
+    </pre>
+    <div class="callout-green">
+      <b>分层的好处（面试必问「为什么分层」）</b>
+      ① 接口变了只改 api 层，用例不用动 ② 公共逻辑（断言、读数据）抽到 common，避免重复 ③ 数据和代码分离，便于维护和扩展。
+    </div>
+
+    <h3>4.3 数据驱动（parametrize）</h3>
+    <pre>@pytest.mark.parametrize("username,password,code,expect_msg,expect_code", read_data_func())
+def test_login(self, username, password, code, expect_msg, expect_code):
+    ...</pre>
+    <p>数据从 <code>login_data.json</code> 读取，每一条数据跑一遍用例，实现「数据与代码分离」。</p>
+    <div class="callout-amber">
+      <b>踩坑提醒：构造数据时，数字记得用字符串形式</b>
+      写 JSON 测试数据时，像验证码、手机号、期望状态码这类<b>数字尽量写成字符串</b>（加引号），不要写成纯数字。<br>
+      原因：① 接口参数一般按字符串传，写成纯数字会导致类型不匹配；② JSON 里 <code>200</code> 是数字、<code>"200"</code> 才是字符串，读取后类型不一样，断言时 <code>expect_code == resp.status_code</code> 会因 <code>200 != "200"</code> 而误判失败。
+      <pre>// ✅ 推荐：数字用字符串
+{"username":"admin", "expect_code":"200", "expect_msg":"成功"}
+
+// ❌ 易踩坑：expect_code 写成纯数字，断言时类型对不上
+{"username":"admin", "expect_code":200, "expect_msg":"成功"}</pre>
+    </div>
+
+    <h3>4.4 Cookie / Token 处理</h3>
+    <pre># 用 requests.Session 自动管理 Cookie
+s = requests.Session()
+s.post(url_login, json=data)
+s.get(url_info)   # Cookie 自动带上
+
+# 或手动带 token
+headers = {"Authorization": "Bearer " + token}
+requests.get(url, headers=headers)</pre>
+
+    <h3>4.5 接口自动化扩展技能（你都学过）</h3>
+    <ul>
+      <li><b>pytest 分组执行</b>：用 <code>@pytest.mark.xxx</code> 自定义标记，分组跑用例</li>
+      <li><b>PyMySQL 操作数据库</b>：校验数据落库、造数据、清理数据</li>
+      <li><b>Mock 测试</b>：模拟第三方依赖，隔离外部接口</li>
+      <li><b>全量字段校验</b>：用 jsonschema 校验响应所有字段类型/格式</li>
+      <li><b>Dubbo 接口测试</b>：RPC 接口测试</li>
+    </ul>
+
+    <h3>4.6 持续集成 CI（Jenkins）</h3>
+    <ol>
+      <li>代码推送到 Gitee</li>
+      <li>Jenkins 配置任务：源码管理(Git) + 构建命令(pytest --alluredir=report) + 构建后(Allure 报告)</li>
+      <li>定时构建（Poll SCM 轮询，如 <code>H/1 * * * *</code>）</li>
+      <li>构建后发送测试邮件通知</li>
+    </ol>
+    <div class="callout-blue">
+      <b>CI 的价值</b>
+      代码一提交就自动跑测试、自动出报告，问题当天发现，不用人工手动点。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 5 性能测试 ==================== -->
+<div class="mod" id="m5">
+  <h2>5. 性能测试</h2>
+  <div class="sec">
+    <h3>5.1 什么是性能测试</h3>
+    <p>使用自动化工具，模拟不同场景，对软件各项性能指标进行测试和评估。<b>性能 = 时间（响应时间）+ 资源（CPU/内存/磁盘）</b>。</p>
+    <div class="callout-blue">
+      <b>性能测试 vs 功能测试</b>
+      功能测试：关注「功能对不对」（正向/逆向）。<br>
+      性能测试：关注「业务场景能不能扛住」（时间 + 资源），如 100 万人登录，1 秒内成功，CPU 低于 70%。
+    </div>
+
+    <h3>5.2 核心三大指标（必背）</h3>
+    <table>
+      <tr><th>指标</th><th>含义</th><th>单位</th></tr>
+      <tr><td>并发数</td><td>同时有多少用户在系统里</td><td>个/线程</td></tr>
+      <tr><td>吞吐量</td><td>单位时间处理多少请求</td><td>RPS / TPS</td></tr>
+      <tr><td>响应时间</td><td>一个请求从发出到返回多久</td><td>ms</td></tr>
+    </table>
+    <div class="callout-green">
+      <b>三者关系（公式）</b>
+      <code>并发数 = 吞吐量 × 响应时间</code><br>
+      并发↑ → 响应时间↑ → 吞吐量先升后封顶（封顶处就是瓶颈）。
+    </div>
+
+    <h3>5.3 五大性能测试场景（必背）</h3>
+    <table>
+      <tr><th>场景</th><th>说明</th><th>例子</th></tr>
+      <tr><td>单业务场景</td><td>每个接口单独压测</td><td>登录单独压</td></tr>
+      <tr><td>混合业务场景</td><td>多个接口按比例同时压</td><td>登录+搜索+下单一起</td></tr>
+      <tr><td>峰值场景</td><td>并发突增/波动大</td><td>双11、秒杀</td></tr>
+      <tr><td>稳定性场景</td><td>一定压力下长时间跑</td><td>7×24 小时</td></tr>
+      <tr><td>异常场景</td><td>故障后能否恢复</td><td>部分服务器宕机</td></tr>
+    </table>
+
+    <h3>5.4 QPS 估算（二八原则）</h3>
+    <div class="callout-amber">
+      <b>计算套路</b>
+      ① 平均 QPS = 总请求数 ÷ 总秒数<br>
+      ② 高峰 QPS = 平均 QPS × 经验系数（3~4）<br>
+      依据：80% 的请求集中在 20% 的时间（二八原则）。
+    </div>
+    <p>例：1 小时 5 万人访问 → 50000 ÷ 3600 ≈ 14 → 14 × 3 ≈ 42 QPS。</p>
+
+    <h3>5.5 JMeter</h3>
+    <ul>
+      <li><b>线程组</b>：模拟并发用户（线程数 = 并发数）</li>
+      <li><b>Ramp-Up</b>：启动时间，控制用户「陆续进场」而非瞬间涌入</li>
+      <li><b>断言 / 监听器</b>：判断结果、查看报告（聚合报告里的 Throughput 就是吞吐量）</li>
+    </ul>
+
+    <h3>5.6 SQL 慢查询优化（性能测试重要一环）</h3>
+    <ul>
+      <li>开启慢查询日志：<code>slow_query_log</code> + <code>long_query_time</code></li>
+      <li><b>索引优化</b>：给 WHERE 条件字段加复合索引，遵循「最左前缀」</li>
+      <li><b>避免 SELECT *</b>，明确字段列表</li>
+      <li>IN 列表参数别太多（&lt;100）</li>
+      <li>避免在索引列上用函数（<code>DATE(create_time)=...</code> 要改成范围查询）</li>
+      <li>用 <code>EXPLAIN</code> 分析执行计划</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 6 数据库/linux/网络 ==================== -->
+<div class="mod" id="m6">
+  <h2>6. 数据库 / Linux / 网络基础</h2>
+  <div class="sec">
+    <h3>6.1 MySQL</h3>
+    <p><b>关系型数据库</b>，用表格（行+列）存数据，用 SQL 增删改查。数据库包含表，表包含数据。</p>
+    <pre>SELECT * FROM user WHERE username='admin';   -- 查
+INSERT INTO user VALUES ('admin','123456');   -- 增
+UPDATE user SET pwd='999' WHERE id=1;          -- 改（必须加 WHERE）
+DELETE FROM user WHERE id=1;                   -- 删（必须加 WHERE）</pre>
+    <p><b>测试为什么用数据库：</b>验证落库、造数据、清理数据、定位问题。</p>
+
+    <h3>6.1.1 建库建表（了解）</h3>
+    <pre>CREATE DATABASE testdb CHARSET utf8;   -- 建库
+USE testdb;                             -- 用库
+CREATE TABLE student(
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,  -- 主键自增
+  name VARCHAR(10),                     -- 字符串
+  sex CHAR(2) DEFAULT '男',             -- 默认值
+  age INT UNSIGNED,
+  height DECIMAL(3,2),                  -- 小数
+  birthday DATETIME                     -- 日期
+);
+DESC student;                           -- 看表结构</pre>
+    <p><b>约束：</b>主键（非空+唯一）、外键（关联他表主键）、唯一、非空、自增、默认值。</p>
+
+    <h3>6.1.2 条件查询（面试手写 SQL 必考）</h3>
+    <table>
+      <tr><th>类型</th><th>语法</th><th>例子</th></tr>
+      <tr><td>比较</td><td><code>字段 比较符 值</code></td><td><code>age &lt; 20</code></td></tr>
+      <tr><td>逻辑</td><td><code>and / or / not</code></td><td><code>age&lt;20 and sex='女'</code></td></tr>
+      <tr><td>模糊</td><td><code>字段 like '模糊值'</code>（% 任意长、_ 单字符）</td><td><code>name like '百%'</code></td></tr>
+      <tr><td>范围</td><td><code>between 值1 and 值2</code> / <code>in (值1,值2)</code></td><td><code>age between 18 and 20</code></td></tr>
+      <tr><td>空判断</td><td><code>is null</code> / <code>is not null</code></td><td><code>card is null</code></td></tr>
+    </table>
+
+    <h3>6.1.3 排序 / 聚合 / 分组 / 分页</h3>
+    <pre>SELECT * FROM students ORDER BY age DESC;          -- 排序（asc 升序省略）
+SELECT count(*), max(age), min(age), sum(age), avg(age) FROM students;  -- 聚合
+SELECT class, count(*) FROM students GROUP BY class HAVING avg(age)&gt;22;  -- 分组+过滤
+SELECT * FROM students LIMIT 0,3;                    -- 分页（从0起取3条）</pre>
+    <div class="callout-blue">
+      <b>面试：where 和 having 的区别</b>
+      ① where 对<b>原始数据</b>筛选，不能带聚合函数；having 对<b>分组后结果</b>筛选，可用聚合函数。<br>
+      ② having 不能单独用，必须配合 group by。③ <code>count(*)</code> 含空值行，<code>count(字段)</code> 只统计非空。
+    </div>
+
+    <h3>6.1.4 连接查询 & 子查询（重点）</h3>
+    <pre>-- 内连接：只返回两表都匹配的记录
+SELECT * FROM students st INNER JOIN scores sc ON st.studentNo = sc.studentNo;
+-- 左连接：返回左表全部 + 右表匹配（左表有、右表无则填 NULL）
+SELECT * FROM students st LEFT JOIN scores sc ON st.studentNo = sc.studentNo;
+-- 子查询：括号内查询作条件或临时表
+SELECT * FROM students WHERE age &gt; (SELECT avg(age) FROM students);
+SELECT * FROM scores WHERE studentNo IN (SELECT studentNo FROM students WHERE age=18);</pre>
+    <div class="callout-green">
+      <b>外连接使用场景</b>
+      需求里「要显示某一张表的全部信息（包括没有关联记录的）」→ 用外连接（左/右）；只需匹配的 → 内连接。<br>
+      <b>子查询 vs 连接</b>：子查询先筛选出小结果集再连接，大数据量下效率更高。
+    </div>
+    <p><b>SQL 书写顺序（背）：</b><code>SELECT → FROM → JOIN...ON → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</code>。</p>
+
+    <h3>6.2 常见端口号（必背）</h3>
+    <table>
+      <tr><th>端口</th><th>服务</th><th>端口</th><th>服务</th></tr>
+      <tr><td>80</td><td>HTTP</td><td>443</td><td>HTTPS</td></tr>
+      <tr><td>3306</td><td>MySQL</td><td>6379</td><td>Redis</td></tr>
+      <tr><td>8080</td><td>开发备用</td><td>22</td><td>SSH</td></tr>
+      <tr><td>5672</td><td>RabbitMQ</td><td>9092</td><td>Kafka</td></tr>
+      <tr><td>9200</td><td>Elasticsearch</td><td>27017</td><td>MongoDB</td></tr>
+    </table>
+
+    <h3>6.3 Cookie / Session / Token（高频）</h3>
+    <table>
+      <tr><th>概念</th><th>位置</th><th>存什么</th><th>特点</th></tr>
+      <tr><td>Cookie</td><td>浏览器</td><td>小数据/编号</td><td>自动携带，可篡改</td></tr>
+      <tr><td>Session</td><td>服务器</td><td>用户数据</td><td>安全，占内存</td></tr>
+      <tr><td>Token</td><td>浏览器</td><td>加密用户信息</td><td>无状态，验签名</td></tr>
+    </table>
+    <p><b>关系：</b>Cookie+Session 是一对（Cookie 传 SessionId）；Token 是替代方案（无状态，适合微服务）。</p>
+
+    <h3>6.4 CS / BS 架构</h3>
+    <p><b>CS（客户端/服务器）</b>：要装客户端（微信、QQ）。<b>BS（浏览器/服务器）</b>：浏览器直接用（淘宝网页）。</p>
+
+    <h3>6.5 Linux 常用命令（性能测试要连服务器）</h3>
+    <pre>ls / ll            # 查看目录
+cd 目录             # 切换
+pwd                # 当前路径
+mkdir / rm -rf     # 建/删目录
+cp / mv / rm       # 复制/移动/删除文件
+cat / less / head / tail   # 查看文件
+grep 关键词 文件     # 搜索（日志定位 bug 常用：tail -f log | grep ERROR）
+ps -ef | grep 进程  # 查进程
+top / free / df -h  # CPU内存 / 内存 / 磁盘
+chmod 权限 文件      # 改权限
+tar -zxvf 文件       # 解压
+systemctl start/stop 服务  # 管理服务</pre>
+    <p><b>测试为什么用 Linux：</b>① 搭测试环境（部署服务）② 查日志定位 bug ③ 性能测试时连服务器看资源占用。</p>
+
+    <h3>6.6 Git 版本管理（必会）</h3>
+    <pre>git init            # 初始化本地仓库
+git add 文件名       # 加到暂存区
+git commit -m "说明" # 提交本地仓库
+git push            # 推送到远程
+git pull / clone    # 拉取/克隆
+git branch -a       # 查看分支</pre>
+    <div class="callout-blue">
+      <b>面试：push 代码冲突了怎么办？</b>
+      ① push 提示 <code>push rejected</code> → 选 merge（合并）；② 处理冲突（和冲突方沟通确认保留哪份）；③ 重新 push。
+    </div>
+    <p><b>代码托管平台：</b>GitHub / Gitee（码云）。个人令牌（token）用于免密/密钥鉴权。</p>
+  </div>
+</div>
+
+<!-- ==================== 7 面试题 ==================== -->
+<div class="mod" id="m7">
+  <h2>7. 面试高频题速背</h2>
+  <div class="sec">
+    <h3>7.1 SQL 注入是什么？怎么防？</h3>
+    <p>攻击者把恶意 SQL 塞进输入框，利用程序未校验输入的漏洞，让数据库执行不该执行的 SQL，从而绕过登录、窃取数据。</p>
+    <p><b>防：</b>预编译/参数化查询、输入校验转义、数据库最小权限。</p>
+    <p><b>测试视角：</b>输入 <code>' OR '1'='1</code>、<code>'; DROP TABLE--</code> 等，断言系统拦截而非放行。</p>
+
+    <h3>7.2 软件质量不是被测试出来的，而是创造出来的</h3>
+    <p>测试只能发现缺陷、不能消灭缺陷；缺陷产生于需求和编码阶段。质量要靠全流程创造（需求评审、代码规范、单测、CI），测试角色从「找 bug」升级为「质量建设者」（自动化、CI、Shift-Left）。</p>
+
+    <h3>7.3 GET 和 POST 的区别</h3>
+    <table>
+      <tr><th></th><th>GET</th><th>POST</th></tr>
+      <tr><td>参数位置</td><td>URL 上（可见）</td><td>请求体里（不可见）</td></tr>
+      <tr><td>安全性</td><td>低（明文）</td><td>相对高</td></tr>
+      <tr><td>数据量</td><td>小（URL 长度限制）</td><td>大</td></tr>
+      <tr><td>幂等性</td><td>幂等（重复请求结果不变）</td><td>不幂等</td></tr>
+    </table>
+
+    <h3>7.4 为什么要做接口测试？</h3>
+    <p>提前介入、尽早发现缺陷；比 UI 测试更快更稳定、定位问题更精准；是中级测试工程师必备技能。</p>
+
+    <h3>7.5 什么是 Mock 测试？</h3>
+    <p>模拟第三方依赖（如支付、短信），返回模拟数据，让被测系统能独立测试，不受外部接口可用性影响。</p>
+
+    <h3>7.6 并发数上去了，吞吐量一定涨吗？</h3>
+    <p>不一定。并发到一定量后资源耗尽，吞吐量到瓶颈甚至下降。</p>
+
+    <h3>7.7 隐式等待和显式等待的区别？</h3>
+    <table>
+      <tr><th></th><th>隐式等待</th><th>显式等待</th></tr>
+      <tr><td>作用范围</td><td>全局（整个 driver 生命周期）</td><td>针对特定元素/条件</td></tr>
+      <tr><td>实现</td><td><code>implicitly_wait(秒)</code></td><td><code>WebDriverWait + expected_conditions</code></td></tr>
+      <tr><td>特点</td><td>简单，但不够精准</td><td>灵活精准，按频率轮询直到条件满足或超时</td></tr>
+    </table>
+
+    <h3>7.8 HTTP 和 HTTPS 的区别？</h3>
+    <p>① HTTPS 是 HTTP + SSL/TLS 加密，更安全；② 端口不同（80 vs 443）；③ HTTP 明文传输，HTTPS 加密传输。</p>
+
+    <h3>7.9 测试过程中碰到过哪些问题？怎么解决？（STAR 法则）</h3>
+    <div class="callout-blue">
+      <b>STAR = Situation(情境) + Task(任务) + Action(行动) + Result(结果)</b>
+      用这个框架回答，量化结果、突出个人主动性。<br>
+      <b>示例（Appium 定位不稳定）：</b>情境——夜间模式「加入购物车」按钮定位成功率仅 60%；任务——提升到 95%；行动——改用 accessibility_id + 显式等待 + 优化模拟器参数；结果——成功率 98%，方案推广到其他页面。
+    </div>
+
+    <h3>7.10 测试能做哪些类型？结合项目说一下</h3>
+    <p>功能测试（正向+逆向）、接口测试、性能测试、自动化测试（Web/App/接口）。举例：借款业务测正向（申请→审批→放款）+ 逆向（登录失败、额度不足、驳回）；额度申请测功能 + 非功能（安全/兼容）。</p>
+  </div>
+</div>
+
+<!-- ==================== 8 项目实战 ==================== -->
+<div class="mod" id="m8">
+  <h2>8. 项目实战（8 个项目全景）</h2>
+  <div class="sec">
+    <div class="callout-green">
+      <b>你做过哪些项目（按测试类型分类）</b>
+      这些是你简历上「项目经验」的素材库。写简历时挑 2~3 个最扎实的写详细，其余的作为「其他项目」一句话带过。
+    </div>
+
+    <h3>项目 1 · 稳盈理财平台（金融 P2P 借贷平台）<span class="tag tag-blue">Web 功能测试</span></h3>
+    <table>
+      <tr><th>项目类型</th><td>互联网综合金融服务平台（P2P 借贷，含借款、投资、还款、资金托管）</td></tr>
+      <tr><th>技术/环境</th><td>B/S 架构，前台 + 后台（admin 后台），Web 功能测试</td></tr>
+      <tr><th>核心业务</th><td>注册登录、实名认证、开通资金托管、申请额度、申请借款、投资理财、还款、债权转让、消息中心</td></tr>
+      <tr><th>我的产出</th><td>借款/投资核心业务流程测试点、测试用例（3050 条规模）、测试报告</td></tr>
+    </table>
+    <p><b>面试可讲：</b>借款业务（申请→审批→满标→放款）、投资业务（浏览→购买→持有→赎回）的完整流程测试；等额本息/等额本金还款规则校验。</p>
+
+    <h3>项目 2 · 讯达资讯平台（资讯平台）<span class="tag tag-blue">Web 功能测试</span></h3>
+    <table>
+      <tr><th>项目类型</th><td>自媒体资讯平台（后台 + 新媒体端）</td></tr>
+      <tr><th>测试重点</th><td>后台管理功能、新媒体内容发布流程、测试设计与测试执行</td></tr>
+      <tr><th>我的产出</th><td>测试设计 xmind、测试用例、缺陷跟踪</td></tr>
+    </table>
+
+    <h3>项目 3 · App 专项与性能测试（优选商城 App）<span class="tag tag-purple">App 专项 + 性能</span></h3>
+    <table>
+      <tr><th>项目类型</th><td>C/S 架构电商 App（优选商城）</td></tr>
+      <tr><th>测试类型</th><td>App 功能测试 + 专项测试（安装/卸载/升级、兼容性、弱网、中断、推送、易用性）+ 性能测试（内存/CPU/流量/电量/流畅度/启动）</td></tr>
+      <tr><th>工具</th><td>ADB 命令、Monkey、solopi、Charles 抓包</td></tr>
+      <tr><th>面试可讲</th><td>App 专项测试点、ADB 常用命令、Monkey 稳定性测试（百万次/三轮）、内存 PSS/CPU 80% 达标标准</td></tr>
+    </table>
+
+    <h3>项目 4 · Web 自动化测试项目<span class="tag tag-green">Selenium 自动化</span></h3>
+    <table>
+      <tr><th>技术栈</th><td>Python + Selenium + pytest</td></tr>
+      <tr><th>内容</th><td>元素定位、页面操作、断言、PO（页面对象）模式、数据驱动</td></tr>
+      <tr><th>面试可讲</th><td>为什么用显式等待、元素定位策略、PO 模式的好处</td></tr>
+    </table>
+
+    <h3>项目 5 · App 自动化测试项目（优选商城下单流程）<span class="tag tag-green">Appium 自动化</span></h3>
+    <table>
+      <tr><th>技术栈</th><td>Python + Appium + Uiautomator2 + PO + pytest</td></tr>
+      <tr><th>内容</th><td>移动端元素定位（resource-id/class/xpath/坐标）、swipe 手势、Toast 断言、客户下单全流程</td></tr>
+      <tr><th>环境</th><td>Appium Server + Appium Inspector / UIAutomatorViewer + MuMu 模拟器</td></tr>
+      <tr><th>面试可讲</th><td>为什么二次封装（base 层提炼公共操作）、fixture 处理驱动前后置、失败重跑、skip</td></tr>
+    </table>
+
+    <h3>项目 6 · 企客 CRM 接口自动化<span class="tag tag-green">接口自动化</span></h3>
+    <table>
+      <tr><th>技术栈</th><td>Python + requests + pytest + PyMySQL + Allure + Git + Jenkins</td></tr>
+      <tr><th>架构</th><td>分层框架（api / common / data / scripts）</td></tr>
+      <tr><th>覆盖模块</th><td>登录、课程管理、合同管理（上传/新增/查询）</td></tr>
+      <tr><th>亮点</th><td>数据驱动、统一断言、Token 鉴权、Allure 报告、Jenkins 持续集成 + 邮件通知</td></tr>
+    </table>
+
+    <h3>项目 7 · BMS 系统 / 轻商城性能测试<span class="tag tag-amber">性能测试</span></h3>
+    <table>
+      <tr><th>工具</th><td>JMeter（+ Locust 分布式压测）</td></tr>
+      <tr><th>场景</th><td>单业务、混合业务、峰值、稳定性、异常场景</td></tr>
+      <tr><th>产出</th><td>性能测试用例（xlsx）、压测脚本（jmx）、TPS/响应时间分析、SQL 慢查询优化</td></tr>
+      <tr><th>面试可讲</th><td>如何定并发数（QPS × 响应时间）、如何看聚合报告定位瓶颈、索引优化</td></tr>
+    </table>
+
+    <h3>项目 8 · 金融平台 Web UI 自动化（Playwright）<span class="tag tag-purple">Playwright 自动化</span></h3>
+    <table>
+      <tr><th>技术栈</th><td>Python + Playwright + PO 模式 + pytest + Allure + Jenkins</td></tr>
+      <tr><th>测试对象</th><td>稳盈理财平台（前台登录 + 额度申请业务）</td></tr>
+      <tr><th>框架分层</th><td>base 基类封装 → pages 页面对象层 → scripts 用例层 → data 数据层 → utils 工具层 → config 配置</td></tr>
+      <tr><th>核心能力</th><td>登录、额度申请 UI 自动化；fixture 复用登录；数据驱动（parametrize + JSON）；日志 + 失败截图 + Allure 报告</td></tr>
+      <tr><th>面试可讲</th><td>Playwright 与 Selenium 区别（自动等待/WebSocket/无需驱动）、PO 模式好处、数据驱动怎么用</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== 9 简历 ==================== -->
+<div class="mod" id="m9">
+  <h2>9. 简历项目经验与技能清单</h2>
+  <div class="sec">
+    <h3>9.1 技能清单（直接抄进简历）</h3>
+    <div class="callout-green">
+      <b>专业技能</b>
+      ① 熟悉软件测试流程，掌握等价类、边界值、判定表、场景法等用例设计方法；<br>
+      ② 熟练使用 Postman、Apifox 进行接口测试（断言、关联、参数化），会用 Charles/Fiddler 抓包定位前后端问题；<br>
+      ③ 熟练使用 Python + requests + pytest 搭建接口自动化测试框架（分层架构、数据驱动）；<br>
+      ④ 掌握 Selenium、Appium 进行 Web/App UI 自动化测试，熟练使用 Playwright（自动等待、多窗口、网络拦截）搭建 PO 分层自动化框架，熟悉 pytest fixture/参数化、数据驱动；<br>
+      ⑤ 熟悉 App 专项测试（兼容性、弱网、中断、推送）及 ADB 命令、Monkey 稳定性测试、App 性能指标（内存/CPU/流量/电量）；<br>
+      ⑥ 熟悉 JMeter 进行性能测试，掌握并发数、吞吐量、响应时间等指标分析与瓶颈定位；<br>
+      ⑦ 熟悉 MySQL，能编写 SQL（增删改查、连接查询、子查询）校验数据；熟悉 Linux 常用命令；<br>
+      ⑧ 熟悉 Git 版本管理、Jenkins 持续集成、Allure 测试报告。
+    </div>
+
+    <h3>9.2 项目经验一：金融理财平台 Web 功能测试（稳盈理财平台）</h3>
+    <div class="callout-blue">
+      <b>项目描述</b>
+      针对互联网金融理财平台（含借款、投资、还款、资金托管业务），进行 B/S 架构 Web 功能测试，覆盖核心业务流程。
+    </div>
+    <p><b>我的职责：</b></p>
+    <ul>
+      <li>熟悉项目业务，梳理借款、投资两大核心业务流程并提取测试点</li>
+      <li>基于需求文档设计测试用例（正向/逆向、边界值、场景法）</li>
+      <li>执行功能测试，跟踪并管理缺陷</li>
+      <li>参与 B/S 架构非功能测试点设计（兼容性、易用性、安全性）</li>
+    </ul>
+    <p><b>成果：</b>覆盖核心业务全流程，编写测试报告，系统满足上线标准。</p>
+
+    <h3>9.3 项目经验二：CRM 系统接口自动化测试（企客 CRM）</h3>
+    <div class="callout-blue">
+      <b>项目描述</b>
+      针对 CRM 销售管理系统（企客 CRM）设计并实现接口自动化测试框架，覆盖登录、课程管理、合同管理（上传/新增/查询）等核心业务模块。
+    </div>
+    <p><b>我的职责：</b></p>
+    <ul>
+      <li>用 requests 封装各模块接口（登录、课程、合同），实现分层架构（api/common/data 分离）</li>
+      <li>用 pytest + parametrize 实现数据驱动，测试数据存 JSON，数据与代码分离</li>
+      <li>封装统一断言方法，处理 Cookie/Token 鉴权</li>
+      <li>集成 Allure 生成可视化测试报告</li>
+      <li>配置 Jenkins 持续集成，代码提交自动触发测试并发送邮件通知</li>
+    </ul>
+    <p><b>成果：</b>实现核心接口回归自动化，测试效率提升，减少人工回归成本。</p>
+
+    <h3>9.4 项目经验三：BMS 系统性能测试</h3>
+    <div class="callout-blue">
+      <b>项目描述</b>
+      针对 BMS 后台管理系统，使用 JMeter 设计并执行性能测试，覆盖单业务、混合、峰值、稳定性等场景，验证系统 TPS 是否达标。
+    </div>
+    <p><b>我的职责：</b></p>
+    <ul>
+      <li>分析性能需求（登录 TPS 30、首页 TPS 20 等），设计性能测试用例</li>
+      <li>使用 JMeter 编写压测脚本，逐步加压收集 TPS 和响应时间数据</li>
+      <li>分析聚合报告，定位性能瓶颈</li>
+      <li>结合 MySQL 慢查询日志，进行 SQL 索引优化</li>
+    </ul>
+    <p><b>成果：</b>验证系统满足性能指标，通过索引优化将慢查询从秒级降低到毫秒级。</p>
+
+    <h3>9.5 项目经验四：金融平台 Web UI 自动化（Playwright）</h3>
+    <div class="callout-blue">
+      <b>项目描述</b>
+      针对金融平台前台（登录、额度申请）业务，使用 Playwright + PO 模式 + pytest 搭建分层 UI 自动化测试框架，实现核心流程的回归自动化，接入 Allure 报告与 Jenkins 持续集成。
+    </div>
+    <p><b>我的职责：</b></p>
+    <ul>
+      <li>搭建 Playwright 分层框架（base 基类 / pages 页面对象 / scripts 用例 / data 数据 / utils 工具 / config 配置）</li>
+      <li>封装通用操作（打开网页、点击、输入、获取文本、多窗口、frame、下拉框、截图）</li>
+      <li>用 PO 模式封装登录、额度申请页面；用 fixture 复用登录前置</li>
+      <li>实现数据驱动（JSON + @pytest.mark.parametrize），日志记录与失败截图，生成 Allure 报告</li>
+    </ul>
+    <p><b>成果：</b>实现登录、额度申请核心流程 UI 自动化，回归执行无需人工介入，问题可追溯（日志+截图+报告）。</p>
+
+    <div class="callout-amber">
+      <b>写简历时注意</b>
+      ① 项目描述要「STAR 法则」（背景-任务-行动-结果）② 数字要具体（TPS、覆盖率、提效百分比）③ 不会的别写太满，面试会追问。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 10 行业简称/术语 ==================== -->
+<div class="mod" id="m10">
+  <h2>10. 行业简称 / 术语速记</h2>
+  <div class="sec">
+    <div class="callout-green">
+      <b>为什么要背这些</b>
+      简称（缩写）在简历、JD、面试里大量出现。能准确说出全称 + 一句话解释，是「懂行」的基本功，也能避免被面试官一个缩写问懵。
+    </div>
+
+    <h3>10.1 测试方法论 / 设计类</h3>
+    <table>
+      <tr><th>简称</th><th>全称</th><th>一句话解释</th></tr>
+      <tr><td><b>DDT</b></td><td>Data-Driven Testing 数据驱动测试</td><td>测试数据与脚本分离，用数据批量驱动用例执行（如 parametrize + JSON）</td></tr>
+      <tr><td><b>TDD</b></td><td>Test-Driven Development 测试驱动开发</td><td>先写测试再写代码，用测试推动开发</td></tr>
+      <tr><td><b>BDD</b></td><td>Behavior-Driven Development 行为驱动开发</td><td>用「Given/When/Then」描述业务行为（如 Gherkin 语言）</td></tr>
+      <tr><td><b>STAR</b></td><td>Situation/Task/Action/Result</td><td>面试/简历讲项目经验的表达框架</td></tr>
+      <tr><td><b>PO</b></td><td>Page Object 页面对象模式</td><td>把每个页面封装成类，定位与操作分离的自动化设计模式</td></tr>
+      <tr><td><b>POM</b></td><td>Page Object Model 页面对象模型</td><td>同 PO，自动化测试常用的分层设计思想</td></tr>
+      <tr><td><b>E2E</b></td><td>End-to-End 端到端测试</td><td>从用户视角验证完整业务流程</td></tr>
+      <tr><td><b>Shift-Left</b></td><td>左移测试</td><td>测试尽量提前介入（需求/编码阶段），降低修复成本</td></tr>
+      <tr><td><b>等价类/边界值</b></td><td>—</td><td>用例设计方法（见第 1 节）</td></tr>
+    </table>
+
+    <h3>10.2 测试类型 / 阶段类</h3>
+    <table>
+      <tr><th>简称</th><th>全称</th><th>一句话解释</th></tr>
+      <tr><td><b>UT</b></td><td>Unit Test 单元测试</td><td>开发测最小单元（函数/方法）</td></tr>
+      <tr><td><b>IT / ST</b></td><td>Integration/System Test 集成/系统测试</td><td>模块联调 / 整体系统测试</td></tr>
+      <tr><td><b>SIT</b></td><td>System Integration Test 系统集成测试</td><td>多系统/多模块联调测试</td></tr>
+      <tr><td><b>UAT</b></td><td>User Acceptance Test 用户验收测试</td><td>上线前由业务/用户验收</td></tr>
+      <tr><td><b>α/β</b></td><td>Alpha/Beta 测试</td><td>内测（α）/ 外部用户公测（β）</td></tr>
+      <tr><td><b>冒烟测试</b></td><td>Smoke Test</td><td>上线/提测前先跑核心流程，确认「能不能测」</td></tr>
+      <tr><td><b>回归测试</b></td><td>Regression Test</td><td>改完后重测，确认没影响老功能</td></tr>
+      <tr><td><b>兼容性测试</b></td><td>Compatibility Test</td><td>不同设备/系统/浏览器能否正常用</td></tr>
+    </table>
+
+    <h3>10.3 性能测试类</h3>
+    <table>
+      <tr><th>简称</th><th>全称</th><th>一句话解释</th></tr>
+      <tr><td><b>QPS</b></td><td>Queries Per Second 每秒查询数</td><td>每秒处理多少请求（接口常用）</td></tr>
+      <tr><td><b>TPS</b></td><td>Transactions Per Second 每秒事务数</td><td>每秒处理多少业务事务（更业务化）</td></tr>
+      <tr><td><b>RT</b></td><td>Response Time 响应时间</td><td>请求从发出到返回的耗时</td></tr>
+      <tr><td><b>RPS</b></td><td>Requests Per Second</td><td>每秒请求数，同 QPS 口径</td></tr>
+      <tr><td><b>TP90/TP95/TP99</b></td><td>Top Percentile 分位值</td><td>90%/95%/99% 请求的响应时间上限（衡量长尾）</td></tr>
+      <tr><td><b>FPS</b></td><td>Frames Per Second 帧率</td><td>画面流畅度，≥24 帧、60 最佳</td></tr>
+      <tr><td><b>ANR</b></td><td>Application Not Responding</td><td>App 无响应（卡死），稳定性重点排查项</td></tr>
+      <tr><td><b>Crash</b></td><td>崩溃/闪退</td><td>App 异常退出，Monkey 测试关注点</td></tr>
+      <tr><td><b>PSS</b></td><td>Proportional Set Size 比例集大小</td><td>App 内存占用指标（内存测试看它）</td></tr>
+    </table>
+
+    <h3>10.4 工程 / 工具 / 架构类</h3>
+    <table>
+      <tr><th>简称</th><th>全称</th><th>一句话解释</th></tr>
+      <tr><td><b>CI / CD</b></td><td>Continuous Integration / Delivery 持续集成/交付</td><td>代码提交自动构建测试（Jenkins）、自动部署</td></tr>
+      <tr><td><b>VCS</b></td><td>Version Control System 版本控制</td><td>Git/SVN 等管理代码版本</td></tr>
+      <tr><td><b>API</b></td><td>Application Programming Interface</td><td>系统间交互的接口</td></tr>
+      <tr><td><b>RPC</b></td><td>Remote Procedure Call 远程过程调用</td><td>跨服务调用，如 Dubbo/gRPC</td></tr>
+      <tr><td><b>REST</b></td><td>Representational State Transfer</td><td>一种接口风格，用 HTTP 方法 + URL 表达资源</td></tr>
+      <tr><td><b>JSON / XML</b></td><td>数据格式</td><td>接口常用的数据交换格式</td></tr>
+      <tr><td><b>ADB</b></td><td>Android Debug Bridge</td><td>安卓调试桥，连手机/模拟器执行命令</td></tr>
+      <tr><td><b>SDK</b></td><td>Software Development Kit 软件开发工具包</td><td>开发/测试依赖的工具集合</td></tr>
+      <tr><td><b>BS / CS</b></td><td>Browser/Server、Client/Server</td><td>浏览器/服务器架构、客户端/服务器架构</td></tr>
+    </table>
+
+    <h3>10.5 缺陷 / 质量类</h3>
+    <table>
+      <tr><th>简称</th><th>全称</th><th>一句话解释</th></tr>
+      <tr><td><b>P0/P1/P2/P3</b></td><td>Priority 优先级</td><td>缺陷处理先后顺序，P0 最高（致命/阻塞）</td></tr>
+      <tr><td><b>严重程度</b></td><td>Severity</td><td>致命/严重/一般/轻微（和优先级是两个维度）</td></tr>
+      <tr><td><b>Blocker/Critical/Major/Minor</b></td><td>阻塞/严重/一般/轻微</td><td>Bug 严重级别（JIRA 常用英文）</td></tr>
+      <tr><td><b>QA / QC</b></td><td>Quality Assurance / Control 质量保证/控制</td><td>QA 侧重过程预防，QC 侧重检测（找 bug）</td></tr>
+      <tr><td><b>CR</b></td><td>Code Review 代码评审</td><td>开发互审代码，提前发现缺陷</td></tr>
+    </table>
+
+    <div class="callout-blue">
+      <b>优先级 vs 严重程度（面试常考区别）</b>
+      优先级 = 「什么时候修」（业务上急不急），严重程度 = 「影响多大」（技术上多严重）。<br>
+      例：一个「错别字」严重程度低、但如果是首页 Logo 错误，业务可能要求高优先级先修；一个「会导致数据丢失但很少触发」的 bug 严重程度高、优先级可能中。
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
