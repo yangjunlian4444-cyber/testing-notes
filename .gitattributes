@@ -1,0 +1,3 @@
+# 本仓库以 Markdown 文档为主，不计入语言统计占比
+*.md   linguist-documentation
+*.html linguist-documentation
